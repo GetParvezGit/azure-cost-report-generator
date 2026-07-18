@@ -36,6 +36,43 @@ Configuration is read from `local.settings.json` (for local development) or envi
 - `SmtpHost`, `SmtpPort`, `SmtpUsername`, `SmtpPassword`, `EnableSsl` - SMTP delivery settings.
 - `ScheduleTimer` - CRON expression for the timer-trigger schedule.
 
+Sample `local.settings.json` file:
+```
+{
+  "IsEncrypted": false,
+  "Values": {
+    "AzureWebJobsStorage": "<storage-connection-string>",
+    "FUNCTIONS_WORKER_RUNTIME": "dotnet-isolated",
+
+    "TestSubscriptionId": "<subscription-id>",
+    "NonprodTenantId": "<tenant-id>",
+
+    "ClientId": "<client-id>",
+    "ClientSecret": "<client-secret>",
+
+    "StorageConnectionString": "<storage-connection-string>",
+    "ContainerName": "<container-name>",
+    "Directory": "<directory-name>",
+    "FileName": "AzureCostReport_{yyyyMMdd}.xlsx",
+
+    "IsBlobRequired": true,
+    "IsEmailRequired": true,
+
+    "FromEmail": "<from-email-address>",
+    "ToEmails": "<recipient-email-addresses>",
+    "CcEmails": "<cc-email-addresses>",
+
+    "SmtpHost": "<smtp-host>",
+    "SmtpPort": 587,
+    "SmtpUsername": "<smtp-username>",
+    "SmtpPassword": "<smtp-password>",
+    "EnableSsl": true,
+
+    "ScheduleTimer": "<cron-expression>"
+  }
+}
+```
+
 **Notes:**
 - Treat secrets (ClientSecret, SmtpPassword, connection strings) as sensitive. Do not commit production secrets to source control. Use Azure Key Vault or environment variables for production.
 
